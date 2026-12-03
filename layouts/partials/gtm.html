@@ -1,6 +1,23 @@
 {{/* (C) 2026 GoodData Corporation */}}
+{{/* Consent default must be set before Tag Manager loads; levels match gooddata.ai/js/modules/cookies.js */}}
+<script src="https://www.gooddata.ai/location/location.js"></script>
 <script>
     dataLayer = [];
+    function gtag() { dataLayer.push(arguments); }
+    (function() {
+        var policy = document.cookie.match(/(?:^|;\s*)cookiePolicy=([^;]*)/);
+        var levels = policy && policy[1].indexOf('default') !== 0 ? policy[1].split(',') : null;
+        var nonEU = window.isEU === false;
+        var ads = levels ? levels.indexOf('3') > -1 : nonEU;
+        var analytics = levels ? levels.indexOf('2') > -1 : nonEU;
+        var state = function(granted) { return granted ? 'granted' : 'denied'; };
+        gtag('consent', 'default', {
+            ad_storage: state(ads),
+            ad_user_data: state(ads),
+            ad_personalization: state(ads),
+            analytics_storage: state(analytics)
+        });
+    })();
 </script>
 
 <!-- Google Tag Manager -->
