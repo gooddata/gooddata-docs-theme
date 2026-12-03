@@ -4,6 +4,7 @@
 <script>
     dataLayer = [];
     function gtag() { dataLayer.push(arguments); }
+    if (window.isEU === undefined) window.isEU = true;
     (function() {
         var policy = document.cookie.match(/(?:^|;\s*)cookiePolicy=([^;]*)/);
         var levels = policy && policy[1].indexOf('default') !== 0 ? policy[1].split(',') : null;
